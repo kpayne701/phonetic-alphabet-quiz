@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phonetic Alphabet — Flashcards &amp; Quiz</title>
+<style>
+  :root {
+    --navy: #1F3864;
+    --light: #DCE6F1;
+    --ink: #222;
+    --muted: #555;
+    --rule: #ccc;
+    --green: #bfe6bf;
+    --red: #f6c6c6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: var(--ink);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    line-height: 1.5;
+    background: #fff;
+  }
+  h1.title { text-align: center; color: var(--navy); font-size: 2.1em; margin-bottom: 4px; }
+  p.subtitle { text-align: center; color: var(--muted); font-style: italic; margin-top: 0; margin-bottom: 20px; }
+  p.intro { margin-bottom: 24px; }
+  hr.rule { border: none; border-top: 1px solid var(--rule); margin: 24px 0 28px; }
+
+  .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .tab-btn {
+    padding: 10px 22px; border: 2px solid var(--navy); background: #fff; color: var(--navy);
+    font-weight: 600; font-size: 0.95em; border-radius: 6px; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Reference table */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 0.95em; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 8px 12px; font-size: 0.85em; }
+  td { padding: 8px 12px; border: 1px solid #e2e2e2; }
+  td.letter { background: var(--navy); color: #fff; font-weight: bold; text-align: center; width: 48px; border: 1px solid var(--navy); }
+  tr:nth-child(even) td:not(.letter) { background: var(--light); }
+
+  /* Flashcards */
+  .flash-wrap { display: flex; flex-direction: column; align-items: center; }
+  .flash-counter { color: var(--muted); font-size: 0.9em; margin-bottom: 10px; }
+  .flashcard {
+    width: 100%; max-width: 420px; height: 220px;
+    background: var(--navy); color: #fff; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.2em; font-weight: bold; cursor: pointer; user-select: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    text-align: center; padding: 20px;
+  }
+  .flashcard.word { background: #2E4E85; font-size: 2.4em; }
+  .flash-hint { color: var(--muted); font-size: 0.85em; margin-top: 10px; }
+  .flash-controls { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+  .flash-controls button {
+    padding: 10px 18px; border: none; background: var(--navy); color: #fff;
+    border-radius: 6px; cursor: pointer; font-size: 0.9em; font-weight: 600;
+  }
+  .flash-controls button.secondary { background: #777; }
+
+  /* Quiz */
+  .quiz-progress { color: var(--muted); font-size: 0.9em; margin-bottom: 8px; }
+  .quiz-score { color: var(--navy); font-weight: 600; margin-bottom: 20px; }
+  .quiz-letter {
+    width: 110px; height: 110px; border-radius: 50%; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 3em; font-weight: bold;
+    margin: 0 auto 24px;
+  }
+  .quiz-form { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .quiz-form input {
+    font-size: 1.2em; padding: 10px 14px; border: 2px solid var(--navy); border-radius: 6px;
+    width: 100%; max-width: 320px; text-align: center;
+  }
+  .quiz-form button {
+    padding: 10px 26px; border: none; background: var(--navy); color: #fff;
+    border-radius: 6px; cursor: pointer; font-size: 1em; font-weight: 600;
+  }
+  .quiz-feedback { min-height: 30px; font-weight: 600; font-size: 1.05em; text-align: center; }
+  .quiz-feedback.correct { color: #1a7a1a; }
+  .quiz-feedback.incorrect { color: #a11a1a; }
+  .quiz-summary { text-align: center; }
+  .quiz-summary .big-score { font-size: 2.4em; color: var(--navy); font-weight: bold; margin: 14px 0; }
+  .quiz-review { text-align: left; margin-top: 20px; font-size: 0.9em; }
+  .quiz-review div { padding: 4px 8px; border-radius: 4px; margin-bottom: 4px; }
+  .quiz-review div.ok { background: var(--green); }
+  .quiz-review div.bad { background: var(--red); }
+  .restart-btn {
+    display: block; margin: 24px auto 0; padding: 10px 22px; border: none;
+    background: var(--navy); color: #fff; border-radius: 6px; cursor: pointer; font-weight: 600;
+  }
+  footer { margin-top: 60px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.8em; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<h1 class="title">Phonetic Alphabet</h1>
+<p class="subtitle">Flashcards &amp; Quiz</p>
+<p class="intro">The phonetic alphabet gets used constantly in day-to-day airline operations — flight numbers, gates, confirmation codes, and schedules all involve spelling things out letter by letter. Study the reference below, then drill it with flashcards or test yourself with the quiz.</p>
+<hr class="rule" />
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="reference">Reference</button>
+  <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  <button class="tab-btn" data-tab="quiz">Quiz</button>
+</div>
+
+<div id="reference" class="panel active">
+  <table id="ref-table">
+    <thead><tr><th>Letter</th><th>Word</th><th>Letter</th><th>Word</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div id="flashcards" class="panel">
+  <div class="flash-wrap">
+    <div class="flash-counter" id="flash-counter">1 / 26</div>
+    <div class="flashcard" id="flashcard">A</div>
+    <div class="flash-hint">Click the card to flip</div>
+    <div class="flash-controls">
+      <button class="secondary" id="flash-prev">&larr; Prev</button>
+      <button id="flash-flip">Flip</button>
+      <button class="secondary" id="flash-next">Next &rarr;</button>
+      <button id="flash-shuffle">Shuffle</button>
+    </div>
+  </div>
+</div>
+
+<div id="quiz" class="panel">
+  <div id="quiz-active">
+    <div class="quiz-progress" id="quiz-progress">Question 1 / 26</div>
+    <div class="quiz-score" id="quiz-score">Score: 0 / 0</div>
+    <div class="quiz-letter" id="quiz-letter">A</div>
+    <form class="quiz-form" id="quiz-form" autocomplete="off">
+      <input type="text" id="quiz-input" placeholder="Type the phonetic word..." />
+      <button type="submit">Submit</button>
+    </form>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+  <div id="quiz-done" style="display:none;">
+    <div class="quiz-summary">
+      <div>Quiz complete!</div>
+      <div class="big-score" id="quiz-final-score">0 / 26</div>
+      <button class="restart-btn" id="quiz-restart">Try Again</button>
+    </div>
+    <div class="quiz-review" id="quiz-review"></div>
+  </div>
+</div>
+
+<footer>Phonetic Alphabet — Flashcards &amp; Quiz</footer>
+
+<script>
+  const DATA = [
+    ["A","Alpha"],["B","Bravo"],["C","Charlie"],["D","Delta"],["E","Echo"],
+    ["F","Foxtrot"],["G","Golf"],["H","Hotel"],["I","India"],["J","Juliet"],
+    ["K","Kilo"],["L","Lima"],["M","Mike"],["N","November"],["O","Oscar"],
+    ["P","Papa"],["Q","Quebec"],["R","Romeo"],["S","Sierra"],["T","Tango"],
+    ["U","Uniform"],["V","Victor"],["W","Whiskey"],["X","X-ray"],["Y","Yankee"],
+    ["Z","Zulu"]
+  ];
+
+  // --- Tabs ---
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // --- Reference table ---
+  const tbody = document.querySelector("#ref-table tbody");
+  for (let i = 0; i < 13; i++) {
+    const left = DATA[i], right = DATA[i + 13];
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="letter">${left[0]}</td><td>${left[1]}</td><td class="letter">${right[0]}</td><td>${right[1]}</td>`;
+    tbody.appendChild(tr);
+  }
+
+  // --- Flashcards ---
+  let flashOrder = DATA.map((_, i) => i);
+  let flashIdx = 0;
+  let showingWord = false;
+  const flashcardEl = document.getElementById("flashcard");
+  const flashCounter = document.getElementById("flash-counter");
+
+  function renderFlashcard() {
+    const [letter, word] = DATA[flashOrder[flashIdx]];
+    flashcardEl.textContent = showingWord ? word : letter;
+    flashcardEl.classList.toggle("word", showingWord);
+    flashCounter.textContent = `${flashIdx + 1} / ${DATA.length}`;
+  }
+  flashcardEl.addEventListener("click", () => { showingWord = !showingWord; renderFlashcard(); });
+  document.getElementById("flash-flip").addEventListener("click", () => { showingWord = !showingWord; renderFlashcard(); });
+  document.getElementById("flash-next").addEventListener("click", () => {
+    flashIdx = (flashIdx + 1) % DATA.length; showingWord = false; renderFlashcard();
+  });
+  document.getElementById("flash-prev").addEventListener("click", () => {
+    flashIdx = (flashIdx - 1 + DATA.length) % DATA.length; showingWord = false; renderFlashcard();
+  });
+  document.getElementById("flash-shuffle").addEventListener("click", () => {
+    for (let i = flashOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [flashOrder[i], flashOrder[j]] = [flashOrder[j], flashOrder[i]];
+    }
+    flashIdx = 0; showingWord = false; renderFlashcard();
+  });
+  renderFlashcard();
+
+  // --- Quiz ---
+  let quizOrder = [];
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizResults = [];
+  let awaitingNext = false;
+
+  function shuffledIndices() {
+    const arr = DATA.map((_, i) => i);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function startQuiz() {
+    quizOrder = shuffledIndices();
+    quizIdx = 0;
+    quizScore = 0;
+    quizResults = [];
+    awaitingNext = false;
+    document.getElementById("quiz-active").style.display = "";
+    document.getElementById("quiz-done").style.display = "none";
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const [letter] = DATA[quizOrder[quizIdx]];
+    document.getElementById("quiz-letter").textContent = letter;
+    document.getElementById("quiz-progress").textContent = `Question ${quizIdx + 1} / ${DATA.length}`;
+    document.getElementById("quiz-score").textContent = `Score: ${quizScore} / ${quizIdx}`;
+    document.getElementById("quiz-feedback").textContent = "";
+    document.getElementById("quiz-feedback").className = "quiz-feedback";
+    const input = document.getElementById("quiz-input");
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+    awaitingNext = false;
+  }
+
+  document.getElementById("quiz-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("quiz-input");
+    const feedback = document.getElementById("quiz-feedback");
+
+    if (awaitingNext) {
+      // advance to next question
+      quizIdx++;
+      if (quizIdx >= DATA.length) {
+        finishQuiz();
+      } else {
+        renderQuizQuestion();
+      }
+      return;
+    }
+
+    const [letter, word] = DATA[quizOrder[quizIdx]];
+    const raw = input.value.trim();
+    const norm = raw.toLowerCase().replace(/[^a-z]/g, "");
+    const correctNorm = word.toLowerCase().replace(/[^a-z]/g, "");
+    const isCorrect = norm.length > 0 && norm === correctNorm;
+
+    quizResults.push({ letter, word, given: raw, correct: isCorrect });
+    if (isCorrect) {
+      quizScore++;
+      feedback.textContent = "Correct!";
+      feedback.className = "quiz-feedback correct";
+    } else {
+      feedback.textContent = `Not quite — ${letter} is "${word}"`;
+      feedback.className = "quiz-feedback incorrect";
+    }
+    document.getElementById("quiz-score").textContent = `Score: ${quizScore} / ${quizIdx + 1}`;
+    input.disabled = true;
+    awaitingNext = true;
+  });
+
+  function finishQuiz() {
+    document.getElementById("quiz-active").style.display = "none";
+    document.getElementById("quiz-done").style.display = "";
+    document.getElementById("quiz-final-score").textContent = `${quizScore} / ${DATA.length}`;
+    const review = document.getElementById("quiz-review");
+    review.innerHTML = "";
+    quizResults.forEach(r => {
+      const div = document.createElement("div");
+      div.className = r.correct ? "ok" : "bad";
+      div.textContent = r.correct
+        ? `${r.letter} — ${r.word} ✓`
+        : `${r.letter} — ${r.word} (you typed: "${r.given || "(blank)"}")`;
+      review.appendChild(div);
+    });
+  }
+
+  document.getElementById("quiz-restart").addEventListener("click", startQuiz);
+
+  startQuiz();
+</script>
+
+</body>
+</html>
